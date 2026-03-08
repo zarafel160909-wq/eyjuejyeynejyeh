@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С 8 Марта, Rybi!</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff7eb3, #ffb6e6, #ffd6f2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+  color: white;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 25px;
+  max-width: 600px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+img.profile {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+#text {
+  font-size: 18px;
+  line-height: 1.7;
+  min-height: 120px;
+}
+
+.signature {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.flower, .heart {
+  position: absolute;
+  top: -10px;
+  font-size: 24px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Фото Rybi сверху -->
+  <img class="profile" src="https://cdn.discordapp.com/attachments/1459624282907873291/1480040387258220715/IMG_20260308_054922_823.jpg?ex=69ae3a86&is=69ace906&hm=ee560b55551e8b3fa8a9b3ae1c7853544de332daf9b1b40ab4c3ced08ffc5bae&" alt="Rybi">
+
+  <h1>🌸 С 8 Марта, Rybi! 🌸</h1>
+  <!-- Печатающийся текст -->
+  <div id="text"></div>
+
+  <div class="signature">— Zarafel ✨</div>
+  <button onclick="showSecret()">Открыть секрет 🎁</button>
+</div>
+
+<!-- Фоновая музыка -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c2f4a2c3f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = "Поздравляю тебя с этим прекрасным весенним праздником! Желаю счастья, радости и много улыбок каждый день. Пусть все мечты постепенно сбываются, а весна принесёт тепло и вдохновение.";
+
+let i = 0;
+function typeText(){
+  if(i < message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText,40); // скорость печати
+  }
+}
+
+typeText();
+
+function showSecret() {
+  alert("Rybi, этот подарок сделан специально для тебя 💐");
+}
+
+// Падающие цветы и сердечки
+function createFlower() {
+  const el = document.createElement('div');
+  el.className = 'flower';
+  el.innerHTML = '🌸';
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.animationDuration = (4 + Math.random()*5) + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 9000);
+}
+
+function createHeart() {
+  const el = document.createElement('div');
+  el.className = 'heart';
+  el.innerHTML = '❤️';
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.animationDuration = (4 + Math.random()*5) + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 9000);
+}
+
+setInterval(createFlower, 400);
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
